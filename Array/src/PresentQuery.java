@@ -1,0 +1,44 @@
+/*WAP to  check whether the given number is present in the array or not. Reduce the time complexity by storing
+the values in the different array. Given that all the values present in the array are less than 10^5 .
+*/
+import java.util.Scanner;
+
+public class PresentQuery {
+    static int[] makeFreqArray(int [] arr){
+        int [] freq = new int [100005];
+        for(int i = 0 ; i < arr.length ; i++){
+            freq[arr[i]]++;
+        }
+        return freq;
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the size of the array : ");
+        int n = sc.nextInt();
+        int [] arr = new int [n];
+
+        System.out.println("Enter "+n+" elements : ");
+        for(int i = 0 ; i < n ; i++){
+            arr[i] = sc.nextInt();
+        }
+
+        int freq [] = makeFreqArray(arr);
+
+        System.out.println("Enter the number of queries : ");
+        int q = sc.nextInt();
+
+        while(q>0){
+            System.out.print("Enter the element you want to be searched : ");
+            int x = sc.nextInt();
+            if(freq[x] > 0){
+                System.out.println("Present !");
+                System.out.println();
+            }
+            else{
+                System.out.println("Absent !");
+                System.out.println();
+            }
+            q--;
+        }
+    }
+}
